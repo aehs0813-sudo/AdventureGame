@@ -16,7 +16,10 @@ public class Program
       Room gallery = new Room("Gallery", "A long gallery lined with faded banners.");
       Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.", false);
       Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
-
+      Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
+      Lever lever = new Lever("Lever", storage, workshop, Program.NORTH);
+      storage.PlaceLever(lever);
+      
       Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
       gallery.PlaceItem(lamp);
 
@@ -30,10 +33,10 @@ public class Program
       Item ironKey = new Item("Iron Key", "A cold iron key with a square bow.");
       Door ironDoor = new Door("Iron Door", ironKey);
 
+      archive.PlaceItem(brassToken);
       archive.PlaceItem(ironKey);
       gallery.AttachDoor(Program.EAST, ironDoor);
       gallery.PlaceItem(oldCoin);
-      archive.PlaceItem(brassToken);
       gallery.PlaceItem(copperRing);
 
       Player player = new Player(entrance);
@@ -45,11 +48,12 @@ public class Program
         new DropCommand(),
         new InventoryCommand(),
         new UseCommand(),
-        new OpenCommand()
+        new OpenCommand(),
+        new InteractCommand()
       };
 
-      Console.WriteLine("Adventure Game — Doors and Keys Lab");
-      Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, {QUIT}.");
+      Console.WriteLine("Adventure Game — Levers and Passages");
+      Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, {INTERACT}, {QUIT}.");
 
       ShowRoom(player);
       while (true)
@@ -60,7 +64,7 @@ public class Program
          if (normalized.Length == 0)
          {
             Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-              $"{DROP} <item name>, {INVENTORY}, {USE} <item name>, {OPEN} <object name>, or {QUIT}.");
+              $"{DROP} <item name>, {INVENTORY}, {USE} <item name>, {OPEN} <object name>, {INTERACT}, or {QUIT}.");
             continue;
          }
 
@@ -199,6 +203,13 @@ public class Program
             Console.WriteLine($"  {direction} door: {door.Name} ({state})");
          }
       }
+      
+      foreach (Lever lever in room.Levers)
+      {
+	    string state = lever.IsActivated ? "activated" : "inactive";
+	    Console.WriteLine($"  Mechanism: {lever.Name} ({state})");
+      }
+
    }
 
    public static void PreviewExit(Room fromRoom, string direction)

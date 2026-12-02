@@ -56,18 +56,18 @@ public class DoorTests
    {
       Room gallery = new Room("Gallery", "A lit gallery.");
       Room storage = new Room("Storage", "A lit storeroom.");
-      gallery.Connect(Room.EAST, storage);
+      gallery.Connect(Program.EAST, storage);
       Door door = new Door("Iron Door");
 
-      gallery.AttachDoor(Room.EAST, door);
-      Assert.Same(door, gallery.GetDoor(Room.EAST));
-      Assert.Same(door, storage.GetDoor(Room.WEST));
+      gallery.AttachDoor(Program.EAST, door);
+      Assert.Same(door, gallery.GetDoor(Program.EAST));
+      Assert.Same(door, storage.GetDoor(Program.WEST));
       Assert.Same(door, storage.FindDoor("IRON DOOR"));
 
       Assert.Throws<InvalidOperationException>(() =>
-         gallery.AttachDoor(Room.EAST, new Door("Other Door")));
-      Assert.Same(door, gallery.GetDoor(Room.EAST));
-      Assert.Same(door, storage.GetDoor(Room.WEST));
+         gallery.AttachDoor(Program.EAST, new Door("Other Door")));
+      Assert.Same(door, gallery.GetDoor(Program.EAST));
+      Assert.Same(door, storage.GetDoor(Program.WEST));
    }
 
    [Fact]
@@ -77,9 +77,9 @@ public class DoorTests
       Room second = new Room("Second", "A lit room.");
       Door door = new Door("Iron Door");
 
-      Assert.Throws<InvalidOperationException>(() => first.AttachDoor(Room.EAST, door));
-      Assert.Null(first.GetDoor(Room.EAST));
-      Assert.Null(second.GetDoor(Room.WEST));
+      Assert.Throws<InvalidOperationException>(() => first.AttachDoor(Program.EAST, door));
+      Assert.Null(first.GetDoor(Program.EAST));
+      Assert.Null(second.GetDoor(Program.WEST));
    }
 
    [Fact]
@@ -88,29 +88,29 @@ public class DoorTests
       Room entrance = new Room("Entrance", "A lit entrance.");
       Room gallery = new Room("Gallery", "A lit gallery.");
       Room storage = new Room("Storage", "A lit storeroom.");
-      entrance.Connect(Room.EAST, gallery);
-      gallery.Connect(Room.EAST, storage);
+      entrance.Connect(Program.EAST, gallery);
+      gallery.Connect(Program.EAST, storage);
       Item key = new Item("Iron Key", "The compatible key.");
       Door door = new Door("Iron Door", key);
-      gallery.AttachDoor(Room.EAST, door);
+      gallery.AttachDoor(Program.EAST, door);
       gallery.PlaceItem(key);
       Player player = new Player(entrance);
 
-      Assert.True(player.TryMove(Room.EAST, out _));
-      Assert.Equal(Room.WEST, player.ReturnDirection);
-      Assert.False(player.TryMove(Room.EAST, out string blocked));
+      Assert.True(player.TryMove(Program.EAST, out _));
+      Assert.Equal(Program.WEST, player.ReturnDirection);
+      Assert.False(player.TryMove(Program.EAST, out string blocked));
       Assert.Equal("The Iron Door is closed. You cannot pass.", blocked);
       Assert.Same(gallery, player.CurrentRoom);
-      Assert.Equal(Room.WEST, player.ReturnDirection);
+      Assert.Equal(Program.WEST, player.ReturnDirection);
 
       Assert.True(player.TryTake("Iron Key", out _));
       Assert.True(door.TryOpen(player, out _));
-      Assert.True(player.TryMove(Room.EAST, out _));
+      Assert.True(player.TryMove(Program.EAST, out _));
       Assert.Same(storage, player.CurrentRoom);
-      Assert.Equal(Room.WEST, player.ReturnDirection);
-      Assert.True(player.TryMove(Room.WEST, out _));
+      Assert.Equal(Program.WEST, player.ReturnDirection);
+      Assert.True(player.TryMove(Program.WEST, out _));
       Assert.Same(gallery, player.CurrentRoom);
-      Assert.Equal(Room.EAST, player.ReturnDirection);
+      Assert.Equal(Program.EAST, player.ReturnDirection);
    }
 
    [Fact]
@@ -129,11 +129,11 @@ public class DoorTests
       Room gallery = new Room("Gallery", "A lit gallery.");
       Room storage = new Room("Storage", "A lit storeroom.");
       Room archive = new Room("Archive", "A dark archive.", false);
-      gallery.Connect(Room.EAST, storage);
-      gallery.Connect(Room.NORTH, archive);
+      gallery.Connect(Program.EAST, storage);
+      gallery.Connect(Program.NORTH, archive);
       Item key = new Item("Iron Key", "A cold iron key.");
       Door door = new Door("Iron Door", key);
-      gallery.AttachDoor(Room.EAST, door);
+      gallery.AttachDoor(Program.EAST, door);
       archive.PlaceItem(key);
 
       Player galleryPlayer = new Player(gallery);
