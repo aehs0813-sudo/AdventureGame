@@ -45,6 +45,7 @@ public class Goblin
          : $"The {Name} blocks your path and strikes you. You are Wounded.";
       return true;
    }
+
    public bool TryDefeat(Player player, Weapon weapon, out string message)
    {
       ArgumentNullException.ThrowIfNull(player);

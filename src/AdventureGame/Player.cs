@@ -138,7 +138,6 @@ public class Player
    {
       ArgumentNullException.ThrowIfNull(potion);
 
-
       if (!Carries(potion))
       {
          message = $"You must carry the {potion.Name} to use it.";

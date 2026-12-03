@@ -66,4 +66,25 @@ public class RoomTests
         Assert.Same(archive, originalNorth);
         Assert.Same(originalNorth, gallery.North);
     }
+
+    [Fact]
+    public void TryOpen_RequiresChestToBePlacedAndPlayerToHaveKey()
+    {
+        Room hall = new Room("Inner Hall", "A lit hall.");
+        Item key = new Item("Chest Key", "A small brass key.");
+        Item treasure = new Item("Treasure", "An ornate golden relic.");
+        TreasureChest chest = new TreasureChest("Treasure Chest", hall, key, treasure);
+        Player player = new Player(hall);
+
+        Assert.False(chest.TryOpen(player, out string beforeMessage));
+        Assert.Equal("The Treasure Chest cannot be opened from here.", beforeMessage);
+
+        hall.PlaceChest(chest);
+
+        Assert.False(chest.TryOpen(player, out string missingKeyMessage));
+        Assert.Equal("The Treasure Chest is locked. You need its key.", missingKeyMessage);
+        Assert.True(chest.IsLocked);
+        Assert.False(chest.IsOpen);
+        Assert.DoesNotContain(treasure, hall.Items);
+    }
 }
