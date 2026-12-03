@@ -184,33 +184,91 @@ public class Room
    public IReadOnlyList<Lever> Levers => _levers.AsReadOnly();
 
    public void PlaceLever(Lever lever)
-  {
-	   ArgumentNullException.ThrowIfNull(lever);
+   {
+      ArgumentNullException.ThrowIfNull(lever);
 
-	   if (string.IsNullOrWhiteSpace(lever.Name))
-	   {
-		throw new ArgumentException("A Lever must have a name.", nameof(lever));
-	   }
+      if (string.IsNullOrWhiteSpace(lever.Name))
+      {
+         throw new ArgumentException("A Lever must have a name.", nameof(lever));
+      }
 
-	   if (FindLever(lever.Name) is not null)
-	   {
-		throw new InvalidOperationException("This room already contains a Lever with that name.");
-	   }
+      if (FindLever(lever.Name) is not null)
+      {
+         throw new InvalidOperationException("This room already contains a Lever with that name.");
+      }
 
-	   _levers.Add(lever);
+      _levers.Add(lever);
    }
 
    public Lever? FindLever(string name)
-  {
-	 foreach (Lever lever in _levers)
-	 {
-		if (string.Equals(lever.Name, name, StringComparison.OrdinalIgnoreCase))
-		{
-			return lever;
-		}
-	 }
+   {
+      foreach (Lever lever in _levers)
+      {
+         if (string.Equals(lever.Name, name, StringComparison.OrdinalIgnoreCase))
+         {
+            return lever;
+         }
+      }
 
-	  return null;
+      return null;
    }
-   
+   private readonly List<Goblin> _goblins = new List<Goblin>();
+   public IReadOnlyList<Goblin> Goblins => _goblins.AsReadOnly();
+
+   public void PlaceGoblin(Goblin goblin)
+   {
+      ArgumentNullException.ThrowIfNull(goblin);
+
+      if (string.IsNullOrWhiteSpace(goblin.Name))
+      {
+         throw new ArgumentException("A Goblin must have a name.", nameof(goblin));
+      }
+
+      if (FindGoblin(goblin.Name) is not null)
+      {
+         throw new InvalidOperationException("A Goblin with that name already exists in this room.");
+      }
+
+      if (GetNeighbor(goblin.GuardedDirection) is null)
+      {
+         throw new InvalidOperationException("A Goblin must guard an existing exit.");
+      }
+
+      foreach (Goblin existing in _goblins)
+      {
+         if (ReferenceEquals(existing, goblin) || existing.GuardedDirection == goblin.GuardedDirection)
+         {
+            throw new InvalidOperationException("This exit already has a Goblin guard.");
+         }
+      }
+
+      _goblins.Add(goblin);
+   }
+
+   public Goblin? FindGoblin(string name)
+   {
+      foreach (Goblin goblin in _goblins)
+      {
+         if (string.Equals(goblin.Name, name, StringComparison.OrdinalIgnoreCase))
+         {
+            return goblin;
+         }
+      }
+
+      return null;
+   }
+
+   public Goblin? FindGuard(string direction)
+   {
+      foreach (Goblin goblin in _goblins)
+      {
+         if (goblin.GuardedDirection == direction)
+         {
+            return goblin;
+         }
+      }
+
+      return null;
+   }
+
 }
