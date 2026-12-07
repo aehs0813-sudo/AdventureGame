@@ -39,7 +39,7 @@ The related test files identify potential verification sources. Individual test 
 |---|---|---|---|
 | OOP-01 | Encapsulation | Classes use controlled access to protect object data and state. | Implemented |
 | OOP-02 | Inheritance | Lamp, Potion, and Weapon inherit from Item. | Implemented |
-| OOP-03 | Abstract Classes | An abstract class has not yet been confirmed in the source code. | Pending |
+| OOP-03 | Abstract Classes | Old Coin, Iron Key, Brass Token, Copper Ring, all found as well in Item. | Pending |
 | OOP-04 | Interfaces | The project includes ICommand, IOpenable, and IInteractable. | Implemented |
 | OOP-05 | Polymorphism | Derived item classes override item-use behavior. | Implemented |
 
